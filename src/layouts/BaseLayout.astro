@@ -14,20 +14,19 @@ const base = import.meta.env.BASE_URL;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f1ede4" />
+    <meta name="theme-color" content="#050505" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <title>{title} — No hay color</title>
     <script is:inline>
       (() => {
         const savedTheme = localStorage.getItem('theme');
-        const systemTheme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        document.documentElement.dataset.theme = savedTheme || systemTheme;
+        document.documentElement.dataset.theme = savedTheme || 'dark';
       })();
     </script>
   </head>
   <body>
     <header class="site-header">
-      <a class="wordmark" href={base} aria-label="No hay color, inicio">NO HAY COLOR</a>
+      <a class="wordmark" href={base} aria-label="No hay color, inicio">No hay color</a>
       <div class="header-actions">
         <span class="header-note">Entrevistas y retratos sin filtros</span>
         <div class="theme-selector" role="group" aria-label="Seleccionar tema">
@@ -40,7 +39,7 @@ const base = import.meta.env.BASE_URL;
       <slot />
     </main>
     <footer class="site-footer">
-      <a href={base}>NO HAY COLOR</a>
+      <a href={base}>No hay color</a>
       <span>Hecho con calma, texto a texto.</span>
     </footer>
     <script>
@@ -50,7 +49,7 @@ const base = import.meta.env.BASE_URL;
 
       const updateThemeControls = () => {
         const isLight = root.dataset.theme === 'light';
-        themeColor?.setAttribute('content', isLight ? '#f1ede4' : '#1d1c19');
+        themeColor?.setAttribute('content', isLight ? '#f1ede4' : '#050505');
         themeOptions.forEach((option) => {
           option.setAttribute(
             'aria-pressed',
@@ -76,6 +75,20 @@ const base = import.meta.env.BASE_URL;
 
 <style is:global>
   :root {
+    color-scheme: dark;
+    --paper: #050505;
+    --panel: #171717;
+    --ink: #f7f7f5;
+    --body-text: #d2d2d0;
+    --muted: #aaa9a5;
+    --line: #363636;
+    --accent: #e64b43;
+    font-family: Arial, Helvetica, sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  :root[data-theme='light'] {
     color-scheme: light;
     --paper: #f1ede4;
     --panel: #e8e2d6;
@@ -83,25 +96,7 @@ const base = import.meta.env.BASE_URL;
     --body-text: #504d45;
     --muted: #777166;
     --line: #d1c9bb;
-    --accent: #8c7657;
-    --glow: rgb(163 143 111 / 16%);
-    --glow-secondary: rgb(126 120 105 / 8%);
-    font-family: Georgia, "Times New Roman", serif;
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-  }
-
-  :root[data-theme='dark'] {
-    color-scheme: dark;
-    --paper: #1d1c19;
-    --panel: #282620;
-    --ink: #f0ece4;
-    --body-text: #d0cbc1;
-    --muted: #aaa397;
-    --line: #403c34;
-    --accent: #c5ad89;
-    --glow: rgb(133 120 99 / 18%);
-    --glow-secondary: rgb(95 91 81 / 11%);
+    --accent: #bd4038;
   }
 
   * {
@@ -109,11 +104,7 @@ const base = import.meta.env.BASE_URL;
   }
 
   html {
-    background:
-      radial-gradient(ellipse 72% 34% at 50% 0%, var(--glow), transparent 100%),
-      radial-gradient(ellipse 52% 32% at 100% 45%, var(--glow-secondary), transparent 100%),
-      var(--paper);
-    background-attachment: fixed;
+    background: var(--paper);
     color: var(--ink);
     transition: background-color 180ms ease, color 180ms ease;
   }
@@ -144,11 +135,24 @@ const base = import.meta.env.BASE_URL;
 
   .wordmark,
   .site-footer a {
-    font-family: Arial, sans-serif;
-    font-size: 0.75rem;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.8rem;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.01em;
     text-decoration: none;
+  }
+
+  .wordmark {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.45rem;
+  }
+
+  .wordmark::before {
+    color: var(--accent);
+    content: "△";
+    font-size: 1rem;
+    line-height: 1;
   }
 
   .header-note,
