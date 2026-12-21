@@ -6,6 +6,7 @@ interface Props {
 
 const { title, description } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const isInterviewPage = Astro.url.pathname.startsWith(`${base}entrevistas/`);
 ---
 
 <!doctype html>
@@ -24,10 +25,11 @@ const base = import.meta.env.BASE_URL;
       })();
     </script>
   </head>
-  <body>
+  <body class:list={['site-body', isInterviewPage && 'site-body--interview']}>
     <header class="site-header">
       <a class="wordmark" href={base} aria-label="No hay color, inicio">
-        <img src={`${base}images/no-hay-color-logo.png`} alt="No hay color" />
+        <img src={`${base}images/no-hay-color-mark.png`} alt="" />
+        <span>No hay color</span>
       </a>
       <div class="header-actions">
         <span class="header-note">Entrevistas y retratos sin filtros</span>
@@ -42,7 +44,8 @@ const base = import.meta.env.BASE_URL;
     </main>
     <footer class="site-footer">
       <a href={base} aria-label="No hay color, inicio">
-        <img src={`${base}images/no-hay-color-logo.png`} alt="No hay color" />
+        <img src={`${base}images/no-hay-color-mark.png`} alt="" />
+        <span class="footer-wordmark">No hay color</span>
       </a>
       <span>Hecho con calma, texto a texto.</span>
     </footer>
@@ -119,6 +122,27 @@ const base = import.meta.env.BASE_URL;
     padding: 0 clamp(1.25rem, 5vw, 5rem);
   }
 
+  body.site-body--interview {
+    padding: 0;
+    position: relative;
+  }
+
+  body.site-body--interview .site-header {
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 2;
+  }
+
+  body.site-body--interview .wordmark {
+    margin-left: clamp(5rem, 18vw, 16rem);
+  }
+
+  body.site-body--interview .header-actions {
+    display: none;
+  }
+
   a {
     color: inherit;
   }
@@ -133,22 +157,26 @@ const base = import.meta.env.BASE_URL;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    background: #fff;
     color: #171717;
     padding: 0.55rem 1rem;
   }
 
   .site-header {
+    background: rgb(255 255 255 / 62%);
+    backdrop-filter: blur(4px);
     border-bottom: 0;
   }
 
   .site-footer {
+    background: #fff;
     border-top: 0;
   }
 
   .wordmark,
   .site-footer a {
+    align-items: center;
     display: inline-flex;
+    gap: 0.4rem;
     text-decoration: none;
   }
 
@@ -156,11 +184,20 @@ const base = import.meta.env.BASE_URL;
   .site-footer img {
     display: block;
     height: auto;
-    width: clamp(8rem, 12vw, 9.5rem);
+    width: 1.2rem;
+  }
+
+  .wordmark,
+  .footer-wordmark {
+    color: #171717;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
   }
 
   .header-note,
-  .site-footer span {
+  .site-footer > span {
     color: #555;
   }
 
@@ -230,6 +267,10 @@ const base = import.meta.env.BASE_URL;
     .site-footer {
       align-items: flex-start;
       flex-direction: column;
+    }
+
+    body.site-body--interview .wordmark {
+      margin-left: clamp(1rem, 12vw, 5rem);
     }
   }
 
