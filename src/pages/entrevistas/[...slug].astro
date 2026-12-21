@@ -143,14 +143,12 @@ const base = import.meta.env.BASE_URL;
   }
 
   .prose :global(h2) {
-    border-top: 1px solid var(--line);
-    color: var(--ink);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 1.65rem;
-    font-weight: 400;
-    line-height: 1.35;
-    margin: 3.5rem 0 1rem;
-    padding-top: 1.25rem;
+    border: 0;
+    color: var(--body-text);
+    font: inherit;
+    font-weight: 700;
+    margin: 2.5rem 0 1.25rem;
+    padding: 0;
   }
 
   .prose :global(p) {
@@ -232,6 +230,32 @@ const base = import.meta.env.BASE_URL;
   .prose :global(blockquote p) {
     color: inherit;
     margin: 0;
+  }
+
+  .prose :global(figure.interview-highlight) {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin: 4rem 0;
+    text-align: center;
+  }
+
+  .prose :global(figure.interview-highlight blockquote) {
+    background: none;
+    border: 0;
+    color: var(--ink);
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+    padding: 0;
+  }
+
+  .prose :global(figure.interview-highlight img) {
+    filter: drop-shadow(0 0 1px var(--ink));
+    margin: 0;
+    width: 2.5rem;
   }
 
   .bottom-link {

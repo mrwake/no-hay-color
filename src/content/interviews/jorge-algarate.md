@@ -45,7 +45,10 @@ También tiene mucho que ver con cómo organizas tu propio negocio. Nosotros ten
 
 ## ¿Qué es más difícil: cocinar bien o conseguir que un restaurante funcione?
 
-Primero hay que ser empresario y después cocinero. Si eres primero cocinero y después empresario, te vas a la mierda.
+<figure class="interview-highlight">
+  <blockquote><p>«Primero hay que ser empresario y después cocinero. Si eres primero cocinero y después empresario, te vas a la mierda.»</p></blockquote>
+  <img src="/images/no-hay-color-mark.png" alt="" aria-hidden="true" loading="lazy" />
+</figure>
 
 La gestión es fundamental. Tienes que estar muy pendiente de los precios, de los proveedores y de todos los costes. Si te suben los huevos, tienes que revisar lo que estás cobrando. Si te sube la cerveza, tienes que actualizar su precio.
 
@@ -80,7 +83,14 @@ Aplicamos conocimientos y técnicas de conservación, cocción y regeneración q
 
 De esa manera conseguimos que el plato llegue al cliente con toda la calidad que buscamos, aunque buena parte del trabajo se haya hecho antes del servicio.
 
-Y hay una diferencia importante: aquí fabrico comida, pero en casa cocino. En casa disfruto cocinando, pero no tengo que organizar una producción para atender a todos los clientes que entran por la puerta.
+Y hay una diferencia importante:
+
+<figure class="interview-highlight">
+  <blockquote><p>«Aquí fabrico comida, pero en casa cocino.»</p></blockquote>
+  <img src="/images/no-hay-color-mark.png" alt="" aria-hidden="true" loading="lazy" />
+</figure>
+
+En casa disfruto cocinando, pero no tengo que organizar una producción para atender a todos los clientes que entran por la puerta.
 
 ## Has cambiado bastante tu manera de entender el producto. Incluso dedicas parte de tus vacaciones a visitar productores. ¿Por qué?
 
@@ -159,7 +169,12 @@ El otro día preparé una berza con ajo y pimentón, cocinada despacio. Se la di
 
 Esas cosas son las que me gustan.
 
-No hace falta que todo sea sofisticado ni que el cliente tenga que identificar cuatro ingredientes diferentes en cada bocado. A veces un plato sencillo, bien hecho y con un sabor reconocible puede provocar mucho más.
+No hace falta que todo sea sofisticado ni que el cliente tenga que identificar cuatro ingredientes diferentes en cada bocado.
+
+<figure class="interview-highlight">
+  <blockquote><p>«A veces un plato sencillo, bien hecho y con un sabor reconocible puede provocar mucho más.»</p></blockquote>
+  <img src="/images/no-hay-color-mark.png" alt="" aria-hidden="true" loading="lazy" />
+</figure>
 
 ## Después de tantos años trabajando, volviste a estudiar. ¿Qué importancia le das ahora a la formación?
 
@@ -191,7 +206,10 @@ Creo que necesito tener nuevos objetivos para seguir disfrutando de lo que hago.
 
 Sí. Volvería a hacer otro Descorche.
 
-Me lo he pasado de puta madre aquí. Y mira que me he pegado palizas de trabajar y que hemos tenido follones, pero no me arrepiento de nada.
+<figure class="interview-highlight">
+  <blockquote><p>«Me lo he pasado de puta madre aquí. Y mira que me he pegado palizas de trabajar y que hemos tenido follones, pero no me arrepiento de nada.»</p></blockquote>
+  <img src="/images/no-hay-color-mark.png" alt="" aria-hidden="true" loading="lazy" />
+</figure>
 
 Soy una persona creativa y necesito ponerme metas. No sé estar parado ni quedarme demasiado tiempo haciendo siempre lo mismo.
 

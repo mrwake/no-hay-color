@@ -129,10 +129,10 @@ const isInterviewPage = Astro.url.pathname.startsWith(`${base}entrevistas/`);
 
   body.site-body--interview .site-header {
     left: 0;
-    position: absolute;
+    position: fixed;
     right: 0;
     top: 0;
-    z-index: 2;
+    z-index: 20;
   }
 
   body.site-body--interview .wordmark {
