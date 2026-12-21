@@ -15,11 +15,10 @@ const base = import.meta.env.BASE_URL;
 >
   <section class="intro">
     <p class="eyebrow">UN ARCHIVO DE VOCES Y MIRADAS</p>
-    <h1>Historias que<br />merecen <em>tiempo.</em></h1>
-    <p class="intro-copy">
-      Cocinas, talleres y vidas contadas sin prisa. Un retrato, unas preguntas
-      y espacio para escuchar.
-    </p>
+    <h1 class="brand-title">
+      <img src={`${base}images/no-hay-color-triangle-logo.png`} alt="No hay color" />
+    </h1>
+    <p class="intro-copy">Vidas contadas sin prisa.</p>
     <p class="sample-note">Las entrevistas y los retratos ficticios se identifican en cada historia.</p>
   </section>
 
@@ -79,7 +78,7 @@ const base = import.meta.env.BASE_URL;
   .intro {
     max-width: 760px;
     margin: 0 auto;
-    padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+    padding: clamp(2rem, 4vw, 3rem) 0 clamp(2rem, 4vw, 3rem);
     text-align: center;
   }
 
@@ -92,18 +91,20 @@ const base = import.meta.env.BASE_URL;
     text-transform: uppercase;
   }
 
-  h1 {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: clamp(3rem, 7vw, 6rem);
-    font-weight: 400;
-    letter-spacing: -0.06em;
-    line-height: 0.98;
-    margin: 1.25rem 0;
+  .brand-title {
+    margin: 0 auto 1.25rem;
   }
 
-  h1 em {
-    color: var(--ink);
-    font-weight: 400;
+  .brand-title img {
+    display: block;
+    height: auto;
+    margin: 0 auto;
+    max-width: 100%;
+    width: clamp(10rem, 19vw, 15rem);
+  }
+
+  :global(html[data-theme='dark']) .brand-title img {
+    filter: invert(1) hue-rotate(180deg);
   }
 
   .intro-copy {

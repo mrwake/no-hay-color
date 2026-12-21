@@ -266,6 +266,11 @@ const base = import.meta.env.BASE_URL;
   }
 
   @media (max-width: 560px) {
+    .article-header,
+    .prose {
+      padding-inline: 1.25rem;
+    }
+
     .prose :global(figure.editorial-photo--portrait img) {
       max-width: 100%;
     }

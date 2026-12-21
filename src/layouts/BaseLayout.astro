@@ -159,18 +159,22 @@ const isInterviewPage = Astro.url.pathname.startsWith(`${base}entrevistas/`);
     justify-content: space-between;
     gap: 1rem;
     color: #171717;
-    padding: 0.55rem 1rem;
+    padding: 0.3rem 1rem;
   }
 
   .site-header {
     background: rgb(255 255 255 / 45%);
     backdrop-filter: blur(2px);
     border-bottom: 0;
+    position: sticky;
+    top: 0;
+    z-index: 20;
   }
 
   .site-footer {
     background: #fff;
     border-top: 0;
+    padding: 0.55rem 1rem;
   }
 
   .wordmark,
@@ -230,7 +234,7 @@ const isInterviewPage = Astro.url.pathname.startsWith(`${base}entrevistas/`);
     font-family: Arial, sans-serif;
     font-size: 0.68rem;
     line-height: 1;
-    padding: 0.48rem 0.58rem;
+    padding: 0.35rem 0.5rem;
   }
 
   .theme-option[aria-pressed='true'] {
