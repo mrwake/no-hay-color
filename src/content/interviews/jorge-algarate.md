@@ -45,16 +45,16 @@ También tiene mucho que ver con cómo organizas tu propio negocio. Nosotros ten
 
 ## ¿Qué es más difícil: cocinar bien o conseguir que un restaurante funcione?
 
-<figure class="interview-highlight">
-  <blockquote><p>«Primero hay que ser empresario y después cocinero. Si eres primero cocinero y después empresario, te vas a la mierda.»</p></blockquote>
-  <img src="/images/no-hay-color-mark.png" alt="" aria-hidden="true" loading="lazy" />
-</figure>
-
 La gestión es fundamental. Tienes que estar muy pendiente de los precios, de los proveedores y de todos los costes. Si te suben los huevos, tienes que revisar lo que estás cobrando. Si te sube la cerveza, tienes que actualizar su precio.
 
 El problema es que puedes empezar a ganar menos dinero, o incluso a perderlo, sin darte cuenta.
 
 Al final, da igual que tengas un restaurante, una tienda o cualquier otro negocio: tienes que entender que eres empresario y gestionar tu empresa. La cocina es una parte del trabajo, pero no es la única.
+
+<figure class="interview-highlight">
+  <blockquote><p>«Primero hay que ser empresario y después cocinero. Si eres primero cocinero y después empresario, te vas a la mierda.»</p></blockquote>
+  <img src="/images/no-hay-color-mark.png" alt="" aria-hidden="true" loading="lazy" />
+</figure>
 
 ## Una de las cosas que más curiosidad me genera es cómo conseguís organizaros para no tirar producto. ¿Cuál es el secreto?
 
@@ -83,14 +83,14 @@ Aplicamos conocimientos y técnicas de conservación, cocción y regeneración q
 
 De esa manera conseguimos que el plato llegue al cliente con toda la calidad que buscamos, aunque buena parte del trabajo se haya hecho antes del servicio.
 
+En casa disfruto cocinando, pero no tengo que organizar una producción para atender a todos los clientes que entran por la puerta.
+
 Y hay una diferencia importante:
 
 <figure class="interview-highlight">
   <blockquote><p>«Aquí fabrico comida, pero en casa cocino.»</p></blockquote>
   <img src="/images/no-hay-color-mark.png" alt="" aria-hidden="true" loading="lazy" />
 </figure>
-
-En casa disfruto cocinando, pero no tengo que organizar una producción para atender a todos los clientes que entran por la puerta.
 
 ## Has cambiado bastante tu manera de entender el producto. Incluso dedicas parte de tus vacaciones a visitar productores. ¿Por qué?
 
@@ -206,16 +206,16 @@ Creo que necesito tener nuevos objetivos para seguir disfrutando de lo que hago.
 
 Sí. Volvería a hacer otro Descorche.
 
-<figure class="interview-highlight">
-  <blockquote><p>«Me lo he pasado de puta madre aquí. Y mira que me he pegado palizas de trabajar y que hemos tenido follones, pero no me arrepiento de nada.»</p></blockquote>
-  <img src="/images/no-hay-color-mark.png" alt="" aria-hidden="true" loading="lazy" />
-</figure>
-
 Soy una persona creativa y necesito ponerme metas. No sé estar parado ni quedarme demasiado tiempo haciendo siempre lo mismo.
 
 También es verdad que conforme te haces mayor vas cambiando las prioridades. Ya no necesitas perseguir exactamente los mismos objetivos que cuando empiezas.
 
 Pero, si tuviera que volver a empezar, volvería a montar algo parecido. Porque, con todo lo bueno y lo malo, esta experiencia ha merecido la pena.
+
+<figure class="interview-highlight">
+  <blockquote><p>«Me lo he pasado de puta madre aquí. Y mira que me he pegado palizas de trabajar y que hemos tenido follones, pero no me arrepiento de nada.»</p></blockquote>
+  <img src="/images/no-hay-color-mark.png" alt="" aria-hidden="true" loading="lazy" />
+</figure>
 
 <figure class="editorial-photo editorial-photo--wide">
   <img src="/images/el-descorche-fachada.jpg" alt="Fachada de El Descorche por la noche" loading="lazy" />
