@@ -19,7 +19,14 @@ const dateLabel = entry.data.pubDate
   .replace(' de ', ' ');
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description}>
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  shareImage={entry.data.thumbnail ?? entry.data.cover}
+  shareImageAlt={entry.data.coverAlt}
+  type="article"
+  publishedTime={entry.data.pubDate}
+>
   <article class="interview">
     <header class="cover">
       <img
