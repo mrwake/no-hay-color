@@ -22,6 +22,11 @@ Después me contrataron en el Artigas, donde estuve ocho años, desde 1999 hasta
 
 Tenía que entrar a las doce y algunos días bajaba a las nueve para preparar huevos con gambas o banderillas de boquerón. Echaba horas que ni siquiera contaba como trabajo. Lo hacía porque quería aprender y porque lo que realmente me gustaba era la cocina.
 
+<figure class="editorial-photo editorial-photo--portrait">
+  <img src="/images/jorge-algarate/jorge-algarate-01.jpg" alt="Un instante de escucha durante la conversación en El Descorche" loading="lazy" />
+  <figcaption>La conversación transcurre entre la cocina y la sala de El Descorche.</figcaption>
+</figure>
+
 ## ¿En qué momento empezaste a participar en concursos gastronómicos? Has pasado por certámenes como el de la trufa, el Melocotón de Calanda o Nuevos Talentos.
 
 Fue sobre todo durante mis estudios. En Miralbueno organizaban concursos entre escuelas y los profesores me animaban a apuntarme, muchas veces porque no se presentaba nadie.
@@ -42,14 +47,13 @@ Creo que en España ha existido durante mucho tiempo un problema con la hosteler
 
 También tiene mucho que ver con cómo organizas tu propio negocio. Nosotros tenemos unos horarios y una manera de trabajar porque creo que todos tenemos que poder descansar. No se trata solamente de que el restaurante funcione, sino de que el equipo pueda sostener ese funcionamiento.
 
-<figure class="editorial-photo editorial-photo--portrait">
-  <img src="/images/jorge-algarate/jorge-algarate-01.jpg" alt="Un instante de escucha durante la conversación en El Descorche" loading="lazy" />
-  <figcaption>La conversación transcurre entre la cocina y la sala de El Descorche.</figcaption>
-</figure>
-
 <figure class="editorial-photo editorial-photo--wide">
   <img src="/images/jorge-algarate/jorge-algarate-02.jpg" alt="Jorge conversa con Fernando en la cocina de El Descorche" loading="lazy" />
   <figcaption>Jorge y Fernando, durante la conversación en la cocina.</figcaption>
+</figure>
+
+<figure class="editorial-photo editorial-photo--portrait editorial-photo--right">
+  <img src="/images/jorge-algarate/jorge-algarate-03.jpg" alt="Jorge Algarate trabajando de perfil en la cocina" loading="lazy" />
 </figure>
 
 ## ¿Qué es más difícil: cocinar bien o conseguir que un restaurante funcione?
@@ -60,13 +64,13 @@ El problema es que puedes empezar a ganar menos dinero, o incluso a perderlo, si
 
 Al final, da igual que tengas un restaurante, una tienda o cualquier otro negocio: tienes que entender que eres empresario y gestionar tu empresa. La cocina es una parte del trabajo, pero no es la única.
 
-<figure class="editorial-photo editorial-photo--portrait">
-  <img src="/images/jorge-algarate/jorge-algarate-03.jpg" alt="Jorge Algarate trabajando de perfil en la cocina" loading="lazy" />
-</figure>
-
 <figure class="interview-highlight">
   <blockquote><p>«Primero hay que ser empresario y después cocinero. Si eres primero cocinero y después empresario, te vas a la mierda.»</p></blockquote>
   <img src="/images/no-hay-color-mark.png" alt="" aria-hidden="true" loading="lazy" />
+</figure>
+
+<figure class="editorial-photo editorial-photo--portrait">
+  <img src="/images/jorge-algarate/jorge-algarate-04.jpg" alt="Las manos de Jorge preparando un ingrediente" loading="lazy" />
 </figure>
 
 ## Una de las cosas que más curiosidad me genera es cómo conseguís organizaros para no tirar producto. ¿Cuál es el secreto?
@@ -80,10 +84,6 @@ Por ejemplo, puedo preparar un caldo, enfriarlo, envasarlo al vacío y conservar
 Con el pez limón, por ejemplo, compramos la pieza entera, la limpiamos, sacamos los lomos y los curamos en sal durante unos 20 o 25 minutos. Después los lavamos, secamos, envasamos y congelamos siguiendo nuestro proceso de trabajo.
 
 No puedes tener una cantidad enorme de producto perecedero esperando a que alguien lo pida. Tienes que organizarte y aprovechar los recursos.
-
-<figure class="editorial-photo editorial-photo--portrait">
-  <img src="/images/jorge-algarate/jorge-algarate-04.jpg" alt="Las manos de Jorge preparando un ingrediente" loading="lazy" />
-</figure>
 
 <figure class="editorial-photo">
   <img src="/images/jorge-algarate/jorge-algarate-05.jpg" alt="Detalle del trabajo en la cocina junto a una olla" loading="lazy" />

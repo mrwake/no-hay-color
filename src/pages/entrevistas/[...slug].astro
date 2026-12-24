@@ -54,6 +54,7 @@ const dateLabel = entry.data.pubDate
 
 <style>
   .interview {
+    container-type: inline-size;
     margin: 0;
     max-width: 100%;
   }
@@ -261,24 +262,37 @@ const dateLabel = entry.data.pubDate
     display: none;
   }
 
-  .prose :global(.editorial-photo--wide) {
+  .prose :global(figure.editorial-photo:not(.editorial-photo--portrait)) {
     clear: both;
-  }
-
-  .prose :global(.editorial-photo--wide img) {
-    max-height: min(82svh, 64rem);
-    object-fit: cover;
+    left: 50%;
+    position: relative;
+    transform: translateX(-50%);
+    width: 100cqw;
   }
 
   @media (min-width: 64rem) {
     .prose {
+      --column-width: min(48cqw, 40rem);
       display: flow-root;
+      max-width: none;
+      width: var(--column-width);
     }
 
     .prose :global(figure.editorial-photo--portrait) {
+      --side-space: calc((100cqw - var(--column-width)) / 2);
       float: left;
-      margin: 0 2rem 2rem 0;
-      max-width: 38%;
+      margin-bottom: 2rem;
+      margin-left: calc(0px - var(--side-space));
+      margin-right: 3cqw;
+      margin-top: 0;
+      max-width: min(38rem, calc(var(--side-space) - 3cqw));
+      width: min(38rem, calc(var(--side-space) - 3cqw));
+    }
+
+    .prose :global(figure.editorial-photo--portrait.editorial-photo--right) {
+      float: right;
+      margin-left: 3cqw;
+      margin-right: calc(0px - var(--side-space));
     }
 
     .prose :global(figure.editorial-photo--portrait img) {
@@ -286,7 +300,6 @@ const dateLabel = entry.data.pubDate
       object-fit: cover;
     }
 
-    .prose :global(figure.editorial-photo--wide),
     .prose :global(figure.interview-highlight) {
       clear: both;
     }
