@@ -47,6 +47,11 @@ También tiene mucho que ver con cómo organizas tu propio negocio. Nosotros ten
   <figcaption>La conversación transcurre entre la cocina y la sala de El Descorche.</figcaption>
 </figure>
 
+<figure class="editorial-photo editorial-photo--wide">
+  <img src="/images/jorge-algarate/jorge-algarate-02.jpg" alt="Jorge conversa con Fernando en la cocina de El Descorche" loading="lazy" />
+  <figcaption>Jorge y Fernando, durante la conversación en la cocina.</figcaption>
+</figure>
+
 ## ¿Qué es más difícil: cocinar bien o conseguir que un restaurante funcione?
 
 La gestión es fundamental. Tienes que estar muy pendiente de los precios, de los proveedores y de todos los costes. Si te suben los huevos, tienes que revisar lo que estás cobrando. Si te sube la cerveza, tienes que actualizar su precio.
@@ -54,6 +59,10 @@ La gestión es fundamental. Tienes que estar muy pendiente de los precios, de lo
 El problema es que puedes empezar a ganar menos dinero, o incluso a perderlo, sin darte cuenta.
 
 Al final, da igual que tengas un restaurante, una tienda o cualquier otro negocio: tienes que entender que eres empresario y gestionar tu empresa. La cocina es una parte del trabajo, pero no es la única.
+
+<figure class="editorial-photo editorial-photo--portrait">
+  <img src="/images/jorge-algarate/jorge-algarate-03.jpg" alt="Jorge Algarate trabajando de perfil en la cocina" loading="lazy" />
+</figure>
 
 <figure class="interview-highlight">
   <blockquote><p>«Primero hay que ser empresario y después cocinero. Si eres primero cocinero y después empresario, te vas a la mierda.»</p></blockquote>
@@ -71,6 +80,10 @@ Por ejemplo, puedo preparar un caldo, enfriarlo, envasarlo al vacío y conservar
 Con el pez limón, por ejemplo, compramos la pieza entera, la limpiamos, sacamos los lomos y los curamos en sal durante unos 20 o 25 minutos. Después los lavamos, secamos, envasamos y congelamos siguiendo nuestro proceso de trabajo.
 
 No puedes tener una cantidad enorme de producto perecedero esperando a que alguien lo pida. Tienes que organizarte y aprovechar los recursos.
+
+<figure class="editorial-photo editorial-photo--portrait">
+  <img src="/images/jorge-algarate/jorge-algarate-04.jpg" alt="Las manos de Jorge preparando un ingrediente" loading="lazy" />
+</figure>
 
 <figure class="editorial-photo">
   <img src="/images/jorge-algarate/jorge-algarate-05.jpg" alt="Detalle del trabajo en la cocina junto a una olla" loading="lazy" />
@@ -108,6 +121,10 @@ Buscar producto lleva muchísimo tiempo. Pero es una parte importante del trabaj
 
 No me apetece comprar cualquier cosa de fuera cuando tenemos productos magníficos aquí al lado.
 
+<figure class="editorial-photo editorial-photo--portrait">
+  <img src="/images/jorge-algarate/jorge-algarate-06.jpg" alt="Retrato de Jorge Algarate en la cocina" loading="lazy" />
+</figure>
+
 ## Hablemos de dinero. ¿Eres caro?
 
 Para mucha gente, sí.
@@ -133,6 +150,10 @@ Si llega un reconocimiento como el de la Guía Repsol, estupendo. Pero no quiero
 <figure class="editorial-photo">
   <img src="/images/jorge-algarate/jorge-algarate-07.jpg" alt="Jorge Algarate conversa con el entrevistador dentro de El Descorche" loading="lazy" />
   <figcaption>Jorge Algarate y el entrevistador, durante la charla en el restaurante.</figcaption>
+</figure>
+
+<figure class="editorial-photo editorial-photo--wide">
+  <img src="/images/jorge-algarate/jorge-algarate-08.jpg" alt="Jorge Algarate en la sala de El Descorche" loading="lazy" />
 </figure>
 
 ## En la cocina conviven técnicas muy modernas con elaboraciones tradicionales. ¿Cómo definirías tu manera de cocinar?
