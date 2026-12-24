@@ -20,89 +20,169 @@ const isInterviewPage = Astro.url.pathname.startsWith(`${base}entrevistas/`);
     <title>{title} — No hay color</title>
     <script is:inline>
       (() => {
-        const savedTheme = localStorage.getItem('theme');
-        document.documentElement.dataset.theme = savedTheme || 'dark';
+        let savedTheme = 'dark';
+        try {
+          savedTheme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+        } catch {
+          // Theme preference is optional when storage is disabled.
+        }
+        document.documentElement.dataset.theme = savedTheme;
       })();
     </script>
   </head>
-  <body class:list={['site-body', isInterviewPage && 'site-body--interview']}>
+  <body class:list={['site-body', isInterviewPage && 'site-body--interview']} id="top">
+    {isInterviewPage && <div class="reading-progress" aria-hidden="true"><span></span></div>}
     <header class="site-header">
-      <a class="wordmark" href={base} aria-label="No hay color, inicio">
-        <img src={`${base}images/no-hay-color-mark.png`} alt="" />
-        <span>No hay color</span>
+      <a class="wordmark brand-logo" href={base} aria-label="No hay color, inicio">
+        <img class="logo-dark" src={`${base}images/brand/logo-dark.svg`} alt="" width="525" height="51" />
+        <img class="logo-light" src={`${base}images/brand/logo-light.svg`} alt="" width="525" height="51" />
       </a>
-      <div class="header-actions">
-        <span class="header-note">Entrevistas y retratos sin filtros</span>
-        <div class="theme-selector" role="group" aria-label="Seleccionar tema">
-          <button class="theme-option" type="button" data-theme-choice="light" aria-pressed="false">Claro</button>
-          <button class="theme-option" type="button" data-theme-choice="dark" aria-pressed="false">Oscuro</button>
+      <details class="site-menu">
+        <summary aria-label="Menú"><span aria-hidden="true"></span></summary>
+        <div class="menu-panel">
+          <a href={`${base}#top`}>Entrevistas</a>
+          <label class="theme-switch">
+            Modo oscuro
+            <input type="checkbox" role="switch" aria-label="Modo oscuro" />
+          </label>
         </div>
-      </div>
+      </details>
     </header>
     <main>
       <slot />
     </main>
     <footer class="site-footer">
-      <a href={base} aria-label="No hay color, inicio">
-        <img src={`${base}images/no-hay-color-mark.png`} alt="" />
-        <span class="footer-wordmark">No hay color</span>
+      <a class="footer-wordmark brand-logo" href={base} aria-label="No hay color, inicio">
+        <img src={`${base}images/brand/logo-grey.svg`} alt="" width="525" height="51" />
       </a>
-      <span>Hecho con calma, texto a texto.</span>
+      <p class="footer-meta">
+        <span>© {new Date().getFullYear()} No hay color.</span>
+        <span>Hecho con calma, texto a texto.</span>
+      </p>
     </footer>
+    {isInterviewPage && (
+      <a class="to-top" href="#top" aria-label="Volver arriba" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20V4m-7 7 7-7 7 7" />
+        </svg>
+      </a>
+    )}
     <script>
       const root = document.documentElement;
-      const themeOptions = document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]');
+      const menu = document.querySelector<HTMLDetailsElement>('.site-menu');
+      const control = menu?.querySelector<HTMLInputElement>('[role="switch"]');
+      const toggle = menu?.querySelector<HTMLElement>('summary');
       const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      const topLink = document.querySelector<HTMLAnchorElement>('.to-top');
+      const progress = document.querySelector<HTMLElement>('.reading-progress span');
 
       const updateThemeControls = () => {
         const isLight = root.dataset.theme === 'light';
-        themeColor?.setAttribute('content', isLight ? '#f1ede4' : '#050505');
-        themeOptions.forEach((option) => {
-          option.setAttribute(
-            'aria-pressed',
-            String(option.dataset.themeChoice === root.dataset.theme),
-          );
-        });
+        themeColor?.setAttribute('content', isLight ? '#ffffff' : '#050505');
+        if (control) control.checked = !isLight;
       };
 
       updateThemeControls();
 
-      themeOptions.forEach((option) => {
-        option.addEventListener('click', () => {
-          const nextTheme = option.dataset.themeChoice;
-          if (nextTheme !== 'light' && nextTheme !== 'dark') return;
-          root.dataset.theme = nextTheme;
+      control?.addEventListener('change', () => {
+        const nextTheme = control.checked ? 'dark' : 'light';
+        root.dataset.theme = nextTheme;
+        try {
           localStorage.setItem('theme', nextTheme);
-          updateThemeControls();
-        });
+        } catch {
+          // The selected theme still applies for this page view.
+        }
+        updateThemeControls();
       });
+
+      const closeMenu = () => {
+        if (!menu || !toggle) return;
+        menu.open = false;
+        toggle.focus({ preventScroll: true });
+      };
+      menu?.addEventListener('click', (event) => {
+        if ((event.target as HTMLElement).closest('a')) closeMenu();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (menu?.open && event.key === 'Escape') closeMenu();
+      });
+      document.addEventListener('click', (event) => {
+        if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
+      });
+
+      let pending = false;
+      const updateScroll = () => {
+        pending = false;
+        if (progress) {
+          const scrollable = Math.max(document.documentElement.scrollHeight - innerHeight, 1);
+          progress.style.transform = `scaleX(${Math.min(Math.max(scrollY / scrollable, 0), 1)})`;
+        }
+        if (topLink) topLink.hidden = scrollY < 240;
+      };
+      const scheduleScrollUpdate = () => {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(updateScroll);
+      };
+      if (topLink) {
+        topLink.addEventListener('click', (event) => {
+          event.preventDefault();
+          document.querySelector<HTMLAnchorElement>('.wordmark')?.focus({ preventScroll: true });
+          window.scrollTo({
+            top: 0,
+            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          });
+        });
+      }
+      window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+      window.addEventListener('resize', scheduleScrollUpdate);
+      updateScroll();
     </script>
   </body>
 </html>
 
 <style is:global>
+  @font-face {
+    font-family: "Source Serif 4";
+    src: url("/fonts/source-serif-4.woff2") format("woff2");
+    font-weight: 200 900;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Space Grotesk";
+    src: url("/fonts/space-grotesk.woff2") format("woff2");
+    font-weight: 300 700;
+    font-display: swap;
+  }
+
   :root {
     color-scheme: dark;
     --paper: #050505;
+    --paper-dark: #050505;
     --panel: #171717;
     --ink: #f7f7f5;
     --body-text: #d2d2d0;
     --muted: #aaa9a5;
     --line: #363636;
     --accent: #e64b43;
-    font-family: Arial, Helvetica, sans-serif;
+    --gutter: clamp(1.25rem, 5vw, 6rem);
+    --header-height: calc(44px + 1.7rem);
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-family: "Space Grotesk", Arial, sans-serif;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
   }
 
   :root[data-theme='light'] {
     color-scheme: light;
-    --paper: #f1ede4;
-    --panel: #e8e2d6;
+    --paper: #ffffff;
+    --panel: #f2f2ef;
     --ink: #292721;
     --body-text: #504d45;
     --muted: #777166;
-    --line: #d1c9bb;
+    --line: #d1d1ce;
     --accent: #bd4038;
   }
 
@@ -113,35 +193,15 @@ const isInterviewPage = Astro.url.pathname.startsWith(`${base}entrevistas/`);
   html {
     background: var(--paper);
     color: var(--ink);
+    scroll-padding-top: 5rem;
     transition: background-color 180ms ease, color 180ms ease;
   }
 
   body {
-    margin: 0 auto;
-    max-width: 1440px;
-    padding: 0 clamp(1.25rem, 5vw, 5rem);
-  }
-
-  body.site-body--interview {
-    max-width: none;
+    background: var(--paper);
+    margin: 0;
+    min-width: 320px;
     padding: 0;
-    position: relative;
-  }
-
-  body.site-body--interview .site-header {
-    left: 0;
-    position: fixed;
-    right: 0;
-    top: 0;
-    z-index: 20;
-  }
-
-  body.site-body--interview .wordmark {
-    margin-left: clamp(5rem, 18vw, 16rem);
-  }
-
-  body.site-body--interview .header-actions {
-    display: none;
   }
 
   a {
@@ -158,124 +218,242 @@ const isInterviewPage = Astro.url.pathname.startsWith(`${base}entrevistas/`);
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    color: #171717;
-    padding: 0.3rem 1rem;
   }
 
   .site-header {
-    background: rgb(255 255 255 / 45%);
-    backdrop-filter: blur(2px);
-    border-bottom: 0;
+    background: color-mix(in srgb, var(--paper) 89%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+    color: var(--ink);
+    min-height: var(--header-height);
+    padding: 0 var(--gutter);
     position: sticky;
     top: 0;
     z-index: 20;
   }
 
   .site-footer {
-    background: #fff;
-    border-top: 0;
-    padding: 0.55rem 1rem;
+    background: #000;
+    color: #fff;
+    display: block;
+    padding: clamp(6rem, 11.6vw, 15rem) var(--gutter) clamp(1.75rem, 3vw, 4rem);
   }
 
-  .wordmark,
-  .site-footer a {
-    align-items: center;
-    display: inline-flex;
-    gap: 0.4rem;
+  .brand-logo {
+    display: grid;
     text-decoration: none;
   }
 
-  .wordmark img,
-  .site-footer img {
+  .brand-logo img {
     display: block;
     height: auto;
-    width: 1.2rem;
+    grid-area: 1 / 1;
+    transition: opacity 180ms ease;
+    width: 100%;
   }
 
-  .wordmark,
-  .footer-wordmark {
-    color: #171717;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
+  :root,
+  .site-header[data-tone='dark'] {
+    --light-logo: 1;
   }
 
-  .header-note,
-  .site-footer > span {
-    color: #555;
+  :root[data-theme='light'],
+  .site-header[data-tone='light'] {
+    --light-logo: 0;
   }
 
-  .header-note {
-    font-size: 0.82rem;
+  .logo-light {
+    opacity: var(--light-logo);
   }
 
-  .header-actions {
+  .logo-dark {
+    opacity: calc(1 - var(--light-logo));
+  }
+
+  .wordmark {
+    width: clamp(8rem, 17vw, 11rem);
+  }
+
+  .site-menu {
+    position: relative;
+  }
+
+  .site-menu summary {
     align-items: center;
-    display: flex;
-    gap: 1.25rem;
-  }
-
-  .theme-selector {
-    align-items: center;
-    background: #f1f1f1;
-    border: 1px solid #d5d5d5;
-    border-radius: 999px;
-    display: inline-flex;
-    padding: 0.18rem;
-  }
-
-  .theme-option {
-    background: transparent;
-    border: 0;
-    border-radius: 999px;
-    color: #555;
     cursor: pointer;
-    font-family: Arial, sans-serif;
-    font-size: 0.68rem;
-    line-height: 1;
-    padding: 0.35rem 0.5rem;
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    min-height: 44px;
+    width: 44px;
   }
 
-  .theme-option[aria-pressed='true'] {
-    background: #171717;
-    color: #fff;
+  .site-menu summary::-webkit-details-marker {
+    display: none;
   }
 
-  .theme-option:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+  .site-menu summary span {
+    display: grid;
+    gap: 5px;
   }
 
+  .site-menu summary span::before,
+  .site-menu summary span::after {
+    background: currentColor;
+    content: "";
+    height: 2px;
+    transition: transform 180ms ease;
+    width: 20px;
+  }
+
+  .site-menu[open] summary span::before {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+
+  .site-menu[open] summary span::after {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+
+  .menu-panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 0 8px 26px #0002;
+    color: var(--ink);
+    display: grid;
+    font-size: 0.875rem;
+    gap: 0.85rem;
+    padding: 1rem;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    transition: background-color 180ms ease, color 180ms ease;
+    width: min(14rem, 74vw);
+  }
+
+  .menu-panel a {
+    border-bottom: 1px solid var(--line);
+    padding-block: 0.4rem;
+    text-decoration: none;
+  }
+
+  .theme-switch {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    min-height: 44px;
+  }
+
+  .theme-switch input {
+    appearance: none;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 20px;
+    color: inherit;
+    cursor: pointer;
+    height: 26px;
+    margin: 0;
+    padding: 3px;
+    width: 44px;
+  }
+
+  .theme-switch input::before {
+    background: currentColor;
+    border-radius: 50%;
+    content: "";
+    display: block;
+    height: 18px;
+    transition: transform 180ms ease;
+    width: 18px;
+  }
+
+  .theme-switch input:checked {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .theme-switch input:checked::before {
+    transform: translateX(18px);
+  }
+
+  .site-menu summary:focus-visible,
+  .theme-switch input:focus-visible,
   a:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
   }
 
+  .footer-wordmark {
+    margin: 0 auto clamp(6rem, 11.6vw, 15rem);
+    width: min(72%, clamp(17rem, 28vw, 35rem));
+  }
+
   main {
-    min-height: 70vh;
+    min-height: 0;
   }
 
-  .site-footer {
-    margin-top: 6rem;
+  .footer-meta {
+    font-size: clamp(0.75rem, 0.8vw, 0.875rem);
+    line-height: 1.5;
+    margin: 0;
   }
 
-  @media (max-width: 560px) {
-    .header-note {
-      display: none;
-    }
+  .footer-meta span {
+    display: inline-block;
+  }
 
-    .header-actions {
-      gap: 0;
-    }
+  .reading-progress {
+    height: 3px;
+    left: 0;
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 22;
+  }
 
-    .site-footer {
-      align-items: flex-start;
-      flex-direction: column;
-    }
+  .reading-progress span {
+    background: var(--accent);
+    display: block;
+    height: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    width: 100%;
+    will-change: transform;
+  }
 
-    body.site-body--interview .wordmark {
-      margin-left: clamp(1rem, 12vw, 5rem);
+  .to-top {
+    align-items: center;
+    background: var(--ink);
+    border: 1px solid var(--paper);
+    border-radius: 50%;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    box-shadow: 0 2px 14px #0002;
+    color: var(--paper);
+    display: grid;
+    height: 44px;
+    justify-items: center;
+    position: fixed;
+    right: 1.25rem;
+    text-decoration: none;
+    width: 44px;
+    z-index: 21;
+  }
+
+  .to-top[hidden] {
+    display: none;
+  }
+
+  .to-top:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  @media (max-width: 48rem) {
+    .to-top {
+      bottom: max(1.25rem, env(safe-area-inset-bottom));
+      right: calc(var(--gutter) + 52px);
     }
   }
 

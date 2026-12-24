@@ -13,184 +13,199 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const base = import.meta.env.BASE_URL;
+const formatLabel = entry.data.format === 'texto' ? 'ENTREVISTA' : entry.data.format.toUpperCase();
+const dateLabel = entry.data.pubDate
+  .toLocaleDateString('es-ES', { year: 'numeric', month: 'long' })
+  .replace(' de ', ' ');
 ---
 
 <BaseLayout title={entry.data.title} description={entry.data.description}>
   <article class="interview">
-    <figure class:list={['portrait', entry.data.coverPortrait && 'portrait--vertical']}>
-      <img src={`${base}${entry.data.cover.replace(/^\//, '')}`} alt={entry.data.coverAlt} />
-    </figure>
-    <header class="article-header">
-      <p class="eyebrow">{entry.data.format === 'texto' ? 'ENTREVISTA' : entry.data.format.toUpperCase()} · {entry.data.pubDate.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-      <h1>{entry.data.title}</h1>
-      <p class="person">{entry.data.person}</p>
-      <p class="description">{entry.data.description}</p>
+    <header class="cover">
+      <img
+        class:list={[entry.data.coverPortrait && 'cover-image--portrait']}
+        src={`${base}${entry.data.cover.replace(/^\//, '')}`}
+        alt={entry.data.coverAlt}
+        fetchpriority="high"
+      />
+      <div class="title">
+        <p class="eyebrow">{formatLabel} · <time datetime={entry.data.pubDate.toISOString()}>{dateLabel}</time></p>
+        <h1>{entry.data.title}</h1>
+        <p class="person">{entry.data.person}</p>
+      </div>
     </header>
-    <div class="prose">
-      <Content />
+    <div class="story">
+      <section class="intro">
+        {entry.data.quote && <p class="headline">{entry.data.quote}</p>}
+        <p>{entry.data.description}</p>
+        {(entry.data.interviewer || entry.data.photographer) && (
+          <div class="credits">
+            {entry.data.interviewer && <span>Entrevistado por <strong>{entry.data.interviewer}</strong></span>}
+            {entry.data.photographer && <span>Fotografías de <strong>{entry.data.photographer}</strong></span>}
+          </div>
+        )}
+      </section>
+      <div class="prose">
+        <Content />
+      </div>
     </div>
-    <a class="back-link bottom-link" href={base}>← Más conversaciones</a>
   </article>
 </BaseLayout>
 
 <style>
   .interview {
     margin: 0;
-    max-width: none;
+    max-width: 100%;
   }
 
-  .back-link {
-    color: var(--muted);
-    display: inline-block;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.75rem;
-    margin-top: 2rem;
-    text-decoration: none;
+  .cover {
+    background: #151515;
+    color: #fff;
+    isolation: isolate;
+    min-height: clamp(34rem, calc(100svh - var(--header-height)), 58rem);
+    overflow: hidden;
+    position: relative;
   }
 
-  .back-link:hover {
-    color: var(--ink);
+  .cover > img {
+    display: block;
+    filter: contrast(1.06) brightness(0.92);
+    height: clamp(34rem, calc(100svh - var(--header-height)), 58rem);
+    object-fit: cover;
+    object-position: center 18%;
+    width: 100%;
   }
 
-  .article-header {
-    margin: 0 auto;
-    max-width: 760px;
-    padding: clamp(1.25rem, 3vw, 2rem) 0 2.5rem;
+  .cover > img.cover-image--portrait {
+    height: min(100svh, 58rem);
+    object-fit: contain;
+  }
+
+  .title {
+    align-items: center;
+    background: linear-gradient(transparent 30%, rgb(0 0 0 / 60%) 68%, rgb(0 0 0 / 88%));
+    display: flex;
+    flex-direction: column;
+    inset: 0;
+    justify-content: flex-end;
+    padding: min(var(--gutter), 7svh) var(--gutter);
+    position: absolute;
     text-align: center;
   }
 
-  .article-header .eyebrow {
-    display: none;
-  }
-
   .eyebrow {
-    color: var(--muted);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.65rem;
+    color: #fff;
+    font-size: clamp(0.69rem, 1vw, 0.875rem);
     letter-spacing: 0.14em;
+    margin: 0;
     text-transform: uppercase;
   }
 
   h1 {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: clamp(2.8rem, 5vw, 4rem);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 0.98;
-    margin: 0.25rem 0 0.65rem;
+    font-size: clamp(3rem, min(9vw, 18svh), 10rem);
+    letter-spacing: -0.06em;
+    line-height: 1;
+    margin: 0.14em 0;
+    text-wrap: balance;
   }
 
   .person {
-    color: var(--muted);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.95rem;
-    line-height: 1.7;
+    font-size: clamp(1rem, 1.6vw, 1.6rem);
     margin: 0;
   }
 
-  .description {
-    color: var(--ink);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(1rem, 1.5vw, 1.2rem);
-    font-style: italic;
-    line-height: 1.7;
-    margin: 1.25rem auto 0;
-    max-width: 38rem;
+  .story {
+    margin-bottom: clamp(3rem, 7vw, 7rem);
   }
 
-  .description::before {
-    background: var(--accent);
-    content: "";
-    display: block;
-    height: 1px;
-    margin: 0 auto 1rem;
-    width: 3.5rem;
+  .intro {
+    align-items: center;
+    background: var(--paper-dark);
+    color: #fff;
+    display: grid;
+    gap: clamp(1.25rem, 2vw, 2rem);
+    justify-items: center;
+    margin-bottom: clamp(3rem, 7vw, 7rem);
+    padding: clamp(2.5rem, 4vw, 5rem) var(--gutter);
+    text-align: center;
   }
 
-  .portrait {
-    background: var(--panel);
+  .intro > p {
+    font: clamp(1.125rem, 1.85vw, 1.5rem)/1.44 var(--serif);
     margin: 0;
-    overflow: hidden;
+    max-width: 62ch;
+    text-wrap: balance;
   }
 
-  .portrait img {
-    aspect-ratio: 2.42;
-    display: block;
-    filter: grayscale(1);
-    object-fit: cover;
-    object-position: center 50%;
-    width: 100%;
-  }
-
-  .portrait--vertical img {
-    aspect-ratio: auto;
-    display: block;
-    height: auto;
-    margin-inline: auto;
-    max-height: min(100vh, 780px);
-    max-width: 100%;
-    object-fit: contain;
-    width: auto;
+  .intro .headline {
+    font-size: clamp(1.75rem, 3.3vw, 2.625rem);
+    font-weight: 500;
+    line-height: 1.18;
+    max-width: 46ch;
   }
 
   .prose {
     color: var(--body-text);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(1.05rem, 1.25vw, 1.18rem);
-    line-height: 1.9;
+    font: clamp(1.125rem, 1.5vw, 1.3125rem)/1.72 var(--serif);
     margin: 0 auto;
-    max-width: 650px;
+    max-width: min(calc(100% - 2 * var(--gutter)), 40rem);
   }
 
   .prose :global(h2) {
-    border: 0;
-    color: var(--body-text);
-    font: inherit;
-    font-weight: 700;
-    margin: 2.5rem 0 1.25rem;
-    padding: 0;
+    color: var(--ink);
+    font: 600 1.03em/1.38 var(--serif);
+    letter-spacing: -0.02em;
+    margin: 2.6rem 0 0;
+    scroll-margin-top: calc(var(--header-height) + 2rem);
+    text-wrap: pretty;
   }
 
   .prose :global(p) {
     color: var(--body-text);
-    margin: 0 0 1.25rem;
+    margin: 1em 0 0;
   }
 
-  .prose :global(img) {
+  .credits {
+    display: grid;
+    font-size: 0.875rem;
+    font-weight: 400;
+    gap: 0.35rem;
+    line-height: 1.5;
+  }
+
+  .prose :global(figure) {
+    margin: clamp(3rem, 7vw, 7rem) 0;
+  }
+
+  .prose :global(figure.editorial-photo img) {
     display: block;
     filter: grayscale(1);
     height: auto;
-    margin: 2.5rem auto;
+    margin: 0 auto;
     max-width: 100%;
     width: 100%;
   }
 
-  .prose :global(figure.editorial-photo) {
-    margin: 3rem 0;
+  .prose :global(figure.editorial-photo--portrait) {
+    margin-inline: auto;
+    max-width: 32rem;
   }
 
-  .prose :global(figure.editorial-photo img) {
-    margin: 0 auto;
-  }
-
-  .prose :global(figure.editorial-photo--portrait img) {
-    max-width: 68%;
-  }
-
-  .prose :global(figure.editorial-photo figcaption) {
+  .prose :global(figure.editorial-photo figcaption),
+  .prose :global(figure.media-player figcaption) {
     color: var(--muted);
-    font-family: Arial, sans-serif;
     font-size: 0.75rem;
-    line-height: 1.6;
+    line-height: 1.55;
     margin-top: 0.75rem;
   }
 
   .prose :global(p.interview-closing) {
-    border-top: 1px solid var(--line);
     color: var(--muted);
     font-style: italic;
-    margin-top: 3rem;
+    margin: 4rem auto 0;
+    max-width: 40rem;
     padding-top: 1.5rem;
+    text-align: center;
   }
 
   .prose :global(video) {
@@ -210,21 +225,14 @@ const base = import.meta.env.BASE_URL;
     margin: 2.5rem 0;
   }
 
-  .prose :global(figure.media-player figcaption) {
-    color: var(--muted);
-    font-family: Arial, sans-serif;
-    font-size: 0.75rem;
-    line-height: 1.6;
-    margin-top: 0.75rem;
-  }
-
   .prose :global(blockquote) {
-    border-left: 2px solid var(--accent);
-    background: color-mix(in srgb, var(--panel) 70%, transparent);
     color: var(--ink);
-    font-size: 1rem;
-    margin: 0 0 2.5rem;
-    padding: 1rem 1.25rem;
+    font: clamp(2rem, 4.2vw, 4.9rem)/1.1 var(--serif);
+    letter-spacing: -0.04em;
+    margin: 0;
+    max-width: 28ch;
+    text-align: center;
+    text-wrap: balance;
   }
 
   .prose :global(blockquote p) {
@@ -233,46 +241,64 @@ const base = import.meta.env.BASE_URL;
   }
 
   .prose :global(figure.interview-highlight) {
-    align-items: center;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    margin: 4rem 0;
+    clear: both;
+    margin: clamp(3rem, 7vw, 7rem) auto;
+    max-width: 28ch;
     text-align: center;
+    text-wrap: balance;
   }
 
-  .prose :global(figure.interview-highlight blockquote) {
-    background: none;
-    border: 0;
-    color: var(--ink);
-    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
-    font-weight: 700;
-    line-height: 1.4;
-    margin: 0;
-    padding: 0;
+  .prose :global(figure.interview-highlight::before) {
+    background: var(--accent);
+    content: "";
+    display: block;
+    height: 3px;
+    margin: 0 auto 1.75rem;
+    width: 2.6rem;
   }
 
   .prose :global(figure.interview-highlight img) {
-    filter: drop-shadow(0 0 1px var(--ink));
-    margin: 0;
-    width: 2.5rem;
+    display: none;
   }
 
-  .bottom-link {
-    border-top: 1px solid var(--line);
-    margin: 4rem 0 2rem;
-    padding-top: 1.5rem;
-    width: 100%;
+  .prose :global(.editorial-photo--wide) {
+    clear: both;
   }
 
-  @media (max-width: 560px) {
-    .article-header,
+  .prose :global(.editorial-photo--wide img) {
+    max-height: min(82svh, 64rem);
+    object-fit: cover;
+  }
+
+  @media (min-width: 64rem) {
     .prose {
-      padding-inline: 15px;
+      display: flow-root;
+    }
+
+    .prose :global(figure.editorial-photo--portrait) {
+      float: left;
+      margin: 0 2rem 2rem 0;
+      max-width: 38%;
     }
 
     .prose :global(figure.editorial-photo--portrait img) {
-      max-width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .prose :global(figure.editorial-photo--wide),
+    .prose :global(figure.interview-highlight) {
+      clear: both;
+    }
+  }
+
+  @media (max-width: 45.99rem) {
+    .title {
+      padding-bottom: 4vw;
+    }
+
+    h1 {
+      font-size: min(11.5vw, 18svh);
     }
   }
 </style>

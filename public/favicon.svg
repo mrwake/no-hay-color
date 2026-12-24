@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#171717"/>
-  <path d="M19 16h26v5H25v9h17v5H25v9h20v5H19z" fill="#f5f4f0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -4.5 60 60">
+<style>svg { color: #1A1A1A } @media (prefers-color-scheme: dark) { svg { color: white } }</style>
+<path d="M43.0625 42.4327L39.3886 36.0038L35.0757 28.4565L28 16.0746L20.9243 28.4565H12.2991L28 0.980003L43.7009 28.4565L48.0136 36.0038L56 49.98H0L7.9864 36.0038H16.6114L12.9375 42.4327H43.0625Z" fill="currentColor"/>
+<path d="M55.9994 36.0038V28.4565H43.7009L48.0136 36.0038H55.9994Z" fill="#999999"/>
+<path d="M39.3886 36.0038L35.0757 28.4565H28H20.9243H12.2991H0V36.0038H7.9864H16.6114H28H39.3886Z" fill="#999999"/>
 </svg>

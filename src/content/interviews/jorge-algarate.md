@@ -1,11 +1,15 @@
 ---
 title: "Jorge Algarate"
-description: "«Primero hay que ser empresario y después cocinero». Una conversación sobre gestión, producto local, memoria, formación y motivaciones."
+description: "Una conversación sobre gestión, producto local, memoria, formación y motivaciones."
+quote: "«Primero hay que ser empresario y después cocinero»."
 pubDate: 2026-11-26
 person: "Propietario y chef en El Descorche"
+interviewer: "Fernando Sáenz"
+photographer: "Christian Garrido Álvarez"
 format: "texto"
-cover: "/images/jorge-algarate-retrato.jpg"
-coverAlt: "Retrato en blanco y negro de Jorge Algarate"
+cover: "/images/jorge-algarate/jorge-algarate-hero.jpg"
+thumbnail: "/images/jorge-algarate/jorge-algarate-thumbnail.jpg"
+coverAlt: "Jorge Algarate con el delantal de El Descorche, trabajando en la cocina"
 coverPortrait: false
 draft: false
 ---
@@ -39,7 +43,7 @@ Creo que en España ha existido durante mucho tiempo un problema con la hosteler
 También tiene mucho que ver con cómo organizas tu propio negocio. Nosotros tenemos unos horarios y una manera de trabajar porque creo que todos tenemos que poder descansar. No se trata solamente de que el restaurante funcione, sino de que el equipo pueda sostener ese funcionamiento.
 
 <figure class="editorial-photo editorial-photo--portrait">
-  <img src="/images/jorge-algarate-conversacion-01.jpg" alt="Un instante de escucha durante la conversación en El Descorche" loading="lazy" />
+  <img src="/images/jorge-algarate/jorge-algarate-01.jpg" alt="Un instante de escucha durante la conversación en El Descorche" loading="lazy" />
   <figcaption>La conversación transcurre entre la cocina y la sala de El Descorche.</figcaption>
 </figure>
 
@@ -69,7 +73,7 @@ Con el pez limón, por ejemplo, compramos la pieza entera, la limpiamos, sacamos
 No puedes tener una cantidad enorme de producto perecedero esperando a que alguien lo pida. Tienes que organizarte y aprovechar los recursos.
 
 <figure class="editorial-photo">
-  <img src="/images/jorge-algarate-en-cocina.jpg" alt="Detalle del trabajo en la cocina junto a una olla" loading="lazy" />
+  <img src="/images/jorge-algarate/jorge-algarate-05.jpg" alt="Detalle del trabajo en la cocina junto a una olla" loading="lazy" />
   <figcaption>El trabajo de cocina también está en los gestos pequeños y en el cuidado del producto.</figcaption>
 </figure>
 
@@ -127,7 +131,7 @@ Lo que quiero es mejorar dentro de nuestra propia filosofía: ofrecer mejor prod
 Si llega un reconocimiento como el de la Guía Repsol, estupendo. Pero no quiero que la búsqueda de una distinción nos obligue a cambiar lo que somos.
 
 <figure class="editorial-photo">
-  <img src="/images/jorge-algarate-conversacion-02.jpg" alt="Jorge Algarate conversa con el entrevistador dentro de El Descorche" loading="lazy" />
+  <img src="/images/jorge-algarate/jorge-algarate-07.jpg" alt="Jorge Algarate conversa con el entrevistador dentro de El Descorche" loading="lazy" />
   <figcaption>Jorge Algarate y el entrevistador, durante la charla en el restaurante.</figcaption>
 </figure>
 
@@ -218,7 +222,7 @@ Pero, si tuviera que volver a empezar, volvería a montar algo parecido. Porque,
 </figure>
 
 <figure class="editorial-photo editorial-photo--wide">
-  <img src="/images/el-descorche-fachada.jpg" alt="Fachada de El Descorche por la noche" loading="lazy" />
+  <img src="/images/jorge-algarate/jorge-algarate-09.jpg" alt="Fachada de El Descorche por la noche" loading="lazy" />
   <figcaption>El Descorche, el restaurante que Jorge Algarate volvería a montar.</figcaption>
 </figure>
 

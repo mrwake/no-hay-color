@@ -17,11 +17,13 @@ En Windows PowerShell, si la política del equipo bloquea `npm.ps1`, usa `npm.cm
 
 ## Publicar una entrevista
 
-1. Duplica `src/content/interviews/primer-encuentro.md` y cambia el nombre, por ejemplo `mi-entrevista.md`.
-2. Completa el título, la descripción, la fecha, la persona entrevistada y el texto. Cada pregunta es un encabezado `##` y cada respuesta, uno o varios párrafos.
-3. Pon tu foto en blanco y negro dentro de `public/images/` y actualiza `cover` y `coverAlt` en el bloque inicial. Puedes subir una foto en color: el sitio aplica blanco y negro automáticamente.
+1. Crea un archivo Markdown nuevo dentro de `src/content/interviews/`, por ejemplo `mi-entrevista.md`. Usa la entrevista existente como referencia para la estructura, pero sustituye sus preguntas y respuestas.
+2. Completa el título, la descripción, la fecha, la persona entrevistada y el texto. Cada pregunta es un encabezado `##` y cada respuesta, uno o varios párrafos. `quote`, `interviewer` y `photographer` son opcionales; la frase destacada aparece en portada cuando se indica.
+3. Pon las fotos dentro de `public/images/` y actualiza `cover`, `coverAlt` y, opcionalmente, `thumbnail` en el bloque inicial. Si no indicas `thumbnail`, la portada usa `cover`. Puedes subir fotos en color: el sitio aplica blanco y negro automáticamente.
 4. Si vas a incluir un vídeo o un pódcast, cambia `format` a `vídeo` o `pódcast`, guarda el archivo de audio o vídeo en `public/media/` y añade un reproductor HTML `<video controls>` o `<audio controls>` al contenido. Consulta las entradas de ejemplo para ver el formato, las transcripciones y el crédito del vídeo.
 5. Guarda el archivo. En desarrollo la página se actualiza sola. Cambia `draft: true` si quieres ocultar temporalmente una entrevista.
+
+La portada destaca automáticamente la entrevista publicada más reciente y muestra las anteriores en el archivo. No hace falta editar la página de inicio al añadir una conversación.
 
 La entrada de vídeo es ficticia y utiliza un clip de flores con licencia CC0. El ejemplo de pódcast incluye un guion ficticio y una narración sintética; no es una grabación real.
 
