@@ -31,7 +31,6 @@ const isInterviewPage = Astro.url.pathname.startsWith(`${base}entrevistas/`);
     </script>
   </head>
   <body class:list={['site-body', isInterviewPage && 'site-body--interview']} id="top">
-    {isInterviewPage && <div class="reading-progress" aria-hidden="true"><span></span></div>}
     <header class="site-header">
       <a class="wordmark brand-logo" href={base} aria-label="No hay color, inicio">
         <img class="logo-dark" src={`${base}images/brand/logo-dark.svg`} alt="" width="525" height="51" />
@@ -75,7 +74,6 @@ const isInterviewPage = Astro.url.pathname.startsWith(`${base}entrevistas/`);
       const toggle = menu?.querySelector<HTMLElement>('summary');
       const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
       const topLink = document.querySelector<HTMLAnchorElement>('.to-top');
-      const progress = document.querySelector<HTMLElement>('.reading-progress span');
 
       const updateThemeControls = () => {
         const isLight = root.dataset.theme === 'light';
@@ -114,10 +112,6 @@ const isInterviewPage = Astro.url.pathname.startsWith(`${base}entrevistas/`);
       let pending = false;
       const updateScroll = () => {
         pending = false;
-        if (progress) {
-          const scrollable = Math.max(document.documentElement.scrollHeight - innerHeight, 1);
-          progress.style.transform = `scaleX(${Math.min(Math.max(scrollY / scrollable, 0), 1)})`;
-        }
         if (topLink) topLink.hidden = scrollY < 240;
       };
       const scheduleScrollUpdate = () => {
@@ -401,26 +395,6 @@ const isInterviewPage = Astro.url.pathname.startsWith(`${base}entrevistas/`);
 
   .footer-meta span {
     display: inline-block;
-  }
-
-  .reading-progress {
-    height: 3px;
-    left: 0;
-    pointer-events: none;
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 22;
-  }
-
-  .reading-progress span {
-    background: var(--accent);
-    display: block;
-    height: 100%;
-    transform: scaleX(0);
-    transform-origin: left;
-    width: 100%;
-    will-change: transform;
   }
 
   .to-top {

@@ -45,7 +45,7 @@ const dateLabel = entry.data.pubDate
           </div>
         )}
       </section>
-      <div class="prose">
+      <div class="story-content">
         <Content />
       </div>
     </div>
@@ -116,7 +116,8 @@ const dateLabel = entry.data.pubDate
   }
 
   .story {
-    margin-bottom: clamp(3rem, 7vw, 7rem);
+    --gap: clamp(3rem, 7vw, 7rem);
+    margin-bottom: var(--gap);
   }
 
   .intro {
@@ -126,7 +127,7 @@ const dateLabel = entry.data.pubDate
     display: grid;
     gap: clamp(1.25rem, 2vw, 2rem);
     justify-items: center;
-    margin-bottom: clamp(3rem, 7vw, 7rem);
+    margin-bottom: var(--gap);
     padding: clamp(2.5rem, 4vw, 5rem) var(--gutter);
     text-align: center;
   }
@@ -145,23 +146,33 @@ const dateLabel = entry.data.pubDate
     max-width: 46ch;
   }
 
-  .prose {
+  .story-content :global(.conversation) {
     color: var(--body-text);
     font: clamp(1.125rem, 1.5vw, 1.3125rem)/1.72 var(--serif);
+    grid-row: 1;
     margin: 0 auto;
     max-width: min(calc(100% - 2 * var(--gutter)), 40rem);
   }
 
-  .prose :global(h2) {
+  .story-content :global(.chapter) {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .story-content :global(.conversation h2) {
     color: var(--ink);
     font: 600 1.03em/1.38 var(--serif);
     letter-spacing: -0.02em;
-    margin: 2.6rem 0 0;
+    margin: 0;
     scroll-margin-top: calc(var(--header-height) + 2rem);
     text-wrap: pretty;
   }
 
-  .prose :global(p) {
+  .story-content :global(.conversation h2:not(:first-child)) {
+    margin-top: 2.6rem;
+  }
+
+  .story-content :global(.conversation p) {
     color: var(--body-text);
     margin: 1em 0 0;
   }
@@ -174,11 +185,11 @@ const dateLabel = entry.data.pubDate
     line-height: 1.5;
   }
 
-  .prose :global(figure) {
-    margin: clamp(3rem, 7vw, 7rem) 0;
+  .story-content :global(figure) {
+    margin: 0;
   }
 
-  .prose :global(figure.editorial-photo img) {
+  .story-content :global(figure.editorial-photo img) {
     display: block;
     filter: grayscale(1);
     height: auto;
@@ -187,20 +198,27 @@ const dateLabel = entry.data.pubDate
     width: 100%;
   }
 
-  .prose :global(figure.editorial-photo--portrait) {
+  .story-content :global(figure.editorial-photo--portrait) {
     margin-inline: auto;
     max-width: 32rem;
+    width: min(100%, 32rem);
   }
 
-  .prose :global(figure.editorial-photo figcaption),
-  .prose :global(figure.media-player figcaption) {
+  .story-content :global(figure.editorial-photo:not(.editorial-photo--portrait)) {
+    clear: both;
+    margin-block: var(--gap);
+  }
+
+  .story-content :global(figure.editorial-photo figcaption),
+  .story-content :global(figure.media-player figcaption) {
     color: var(--muted);
-    font-size: 0.75rem;
+    font-size: 0.82rem;
     line-height: 1.55;
-    margin-top: 0.75rem;
+    margin-inline: var(--gutter);
+    margin-top: 0.85rem;
   }
 
-  .prose :global(p.interview-closing) {
+  .story-content :global(p.interview-closing) {
     color: var(--muted);
     font-style: italic;
     margin: 4rem auto 0;
@@ -209,7 +227,7 @@ const dateLabel = entry.data.pubDate
     text-align: center;
   }
 
-  .prose :global(video) {
+  .story-content :global(video) {
     aspect-ratio: 16 / 9;
     background: #000;
     display: block;
@@ -217,39 +235,26 @@ const dateLabel = entry.data.pubDate
     width: 100%;
   }
 
-  .prose :global(audio) {
+  .story-content :global(audio) {
     display: block;
     width: 100%;
   }
 
-  .prose :global(figure.media-player) {
+  .story-content :global(figure.media-player) {
     margin: 2.5rem 0;
   }
 
-  .prose :global(blockquote) {
+  .story-content :global(blockquote) {
     color: var(--ink);
     font: clamp(2rem, 4.2vw, 4.9rem)/1.1 var(--serif);
     letter-spacing: -0.04em;
-    margin: 0;
-    max-width: 28ch;
+    margin: var(--gap) auto;
+    max-width: min(28ch, calc(100% - 2 * var(--gutter)));
     text-align: center;
     text-wrap: balance;
   }
 
-  .prose :global(blockquote p) {
-    color: inherit;
-    margin: 0;
-  }
-
-  .prose :global(figure.interview-highlight) {
-    clear: both;
-    margin: clamp(3rem, 7vw, 7rem) auto;
-    max-width: 28ch;
-    text-align: center;
-    text-wrap: balance;
-  }
-
-  .prose :global(figure.interview-highlight::before) {
+  .story-content :global(blockquote::before) {
     background: var(--accent);
     content: "";
     display: block;
@@ -258,49 +263,77 @@ const dateLabel = entry.data.pubDate
     width: 2.6rem;
   }
 
-  .prose :global(figure.interview-highlight img) {
+  .story-content :global(blockquote p) {
+    color: inherit;
+    margin: 0;
+  }
+
+  .story-content :global(figure.interview-highlight) {
+    clear: both;
+    margin: var(--gap) auto;
+    max-width: 28ch;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .story-content :global(figure.interview-highlight blockquote) {
+    margin: 0;
+  }
+
+  .story-content :global(figure.interview-highlight img) {
     display: none;
   }
 
-  .prose :global(figure.editorial-photo:not(.editorial-photo--portrait)) {
-    clear: both;
-    left: 50%;
-    position: relative;
-    transform: translateX(-50%);
-    width: 100cqw;
-  }
-
   @media (min-width: 64rem) {
-    .prose {
+    .story-content {
       --column-width: min(48cqw, 40rem);
       display: flow-root;
-      max-width: none;
+    }
+
+    .story-content :global(.chapter) {
+      display: block;
+    }
+
+    .story-content :global(.chapter + .chapter) {
+      margin-top: 3.25rem;
+    }
+
+    .story-content :global(.conversation) {
       width: var(--column-width);
     }
 
-    .prose :global(figure.editorial-photo--portrait) {
-      --side-space: calc((100cqw - var(--column-width)) / 2);
-      float: left;
-      margin-bottom: 2rem;
-      margin-left: calc(0px - var(--side-space));
-      margin-right: 3cqw;
-      margin-top: 0;
-      max-width: min(38rem, calc(var(--side-space) - 3cqw));
-      width: min(38rem, calc(var(--side-space) - 3cqw));
+    .story-content :global(.chapter figure.editorial-photo--portrait) {
+      margin: 0 0 2rem;
+      max-width: min(38rem, calc((100cqw - var(--column-width)) / 2 - 3cqw));
+      width: min(38rem, calc((100cqw - var(--column-width)) / 2 - 3cqw));
     }
 
-    .prose :global(figure.editorial-photo--portrait.editorial-photo--right) {
+    .story-content :global(.chapter .photo-left) {
+      --side-space: calc((100cqw - var(--column-width)) / 2);
+      float: left;
+    }
+
+    .story-content :global(.chapter .photo-right) {
+      --side-space: calc((100cqw - var(--column-width)) / 2);
       float: right;
+    }
+
+    .story-content :global(.chapter .photo-left) {
+      margin-left: calc(0px - var(--side-space));
+      margin-right: 3cqw;
+    }
+
+    .story-content :global(.chapter .photo-right) {
       margin-left: 3cqw;
       margin-right: calc(0px - var(--side-space));
     }
 
-    .prose :global(figure.editorial-photo--portrait img) {
-      height: auto;
-      object-fit: cover;
+    .story-content :global(.chapter figcaption) {
+      margin-inline: 1.25rem;
     }
 
-    .prose :global(figure.interview-highlight) {
+    .story-content :global(figure.editorial-photo--wide),
+    .story-content :global(blockquote) {
       clear: both;
     }
   }

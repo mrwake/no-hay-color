@@ -14,6 +14,9 @@ coverPortrait: false
 draft: false
 ---
 
+<div class="chapter">
+<div class="conversation">
+
 ## Empezaste estudiando en Miralbueno, pero tu camino hasta convertirte en cocinero no fue precisamente lineal. ¿Cómo fueron aquellos comienzos?
 
 Empecé a estudiar en Miralbueno en el curso 1998-1999, pero por circunstancias familiares hacía falta trabajar y aportar dinero en casa. Me ofrecieron un trabajo en el Hotel Las Torres, donde empecé en el office, y dejé los estudios.
@@ -22,10 +25,16 @@ Después me contrataron en el Artigas, donde estuve ocho años, desde 1999 hasta
 
 Tenía que entrar a las doce y algunos días bajaba a las nueve para preparar huevos con gambas o banderillas de boquerón. Echaba horas que ni siquiera contaba como trabajo. Lo hacía porque quería aprender y porque lo que realmente me gustaba era la cocina.
 
-<figure class="editorial-photo editorial-photo--portrait">
+</div>
+</div>
+
+<div class="chapter">
+<figure class="editorial-photo editorial-photo--portrait photo-left">
   <img src="/images/jorge-algarate/jorge-algarate-01.jpg" alt="Un instante de escucha durante la conversación en El Descorche" loading="lazy" />
   <figcaption>La conversación transcurre entre la cocina y la sala de El Descorche.</figcaption>
 </figure>
+
+<div class="conversation">
 
 ## ¿En qué momento empezaste a participar en concursos gastronómicos? Has pasado por certámenes como el de la trufa, el Melocotón de Calanda o Nuevos Talentos.
 
@@ -37,6 +46,12 @@ No es que me presentase buscando aprender una técnica nueva en cada concurso. P
 
 En estos concursos también cuenta mucho cómo presentas el plato, la receta, la ficha técnica y cómo explicas su elaboración. Ahí quizá tenía cierta ventaja frente a otros estudiantes por los años que llevaba trabajando.
 
+</div>
+</div>
+
+<div class="chapter">
+<div class="conversation">
+
 ## Has dicho alguna vez que no te gusta demasiado estar de cara al público. ¿Cómo se lleva eso con tener un restaurante?
 
 A mí estar de camarero no me gusta. Nunca me ha gustado demasiado atender al público. Por eso siempre digo aquello de: «¿Me ves cara de camarero?».
@@ -47,14 +62,20 @@ Creo que en España ha existido durante mucho tiempo un problema con la hosteler
 
 También tiene mucho que ver con cómo organizas tu propio negocio. Nosotros tenemos unos horarios y una manera de trabajar porque creo que todos tenemos que poder descansar. No se trata solamente de que el restaurante funcione, sino de que el equipo pueda sostener ese funcionamiento.
 
+</div>
+</div>
+
 <figure class="editorial-photo editorial-photo--wide">
   <img src="/images/jorge-algarate/jorge-algarate-02.jpg" alt="Jorge conversa con Fernando en la cocina de El Descorche" loading="lazy" />
   <figcaption>Jorge y Fernando, durante la conversación en la cocina.</figcaption>
 </figure>
 
-<figure class="editorial-photo editorial-photo--portrait editorial-photo--right">
+<div class="chapter">
+<figure class="editorial-photo editorial-photo--portrait photo-right">
   <img src="/images/jorge-algarate/jorge-algarate-03.jpg" alt="Jorge Algarate trabajando de perfil en la cocina" loading="lazy" />
 </figure>
+
+<div class="conversation">
 
 ## ¿Qué es más difícil: cocinar bien o conseguir que un restaurante funcione?
 
@@ -64,14 +85,20 @@ El problema es que puedes empezar a ganar menos dinero, o incluso a perderlo, si
 
 Al final, da igual que tengas un restaurante, una tienda o cualquier otro negocio: tienes que entender que eres empresario y gestionar tu empresa. La cocina es una parte del trabajo, pero no es la única.
 
+</div>
+</div>
+
 <figure class="interview-highlight">
   <blockquote><p>«Primero hay que ser empresario y después cocinero. Si eres primero cocinero y después empresario, te vas a la mierda.»</p></blockquote>
   <img src="/images/no-hay-color-mark.png" alt="" aria-hidden="true" loading="lazy" />
 </figure>
 
-<figure class="editorial-photo editorial-photo--portrait">
+<div class="chapter">
+<figure class="editorial-photo editorial-photo--portrait photo-left">
   <img src="/images/jorge-algarate/jorge-algarate-04.jpg" alt="Las manos de Jorge preparando un ingrediente" loading="lazy" />
 </figure>
+
+<div class="conversation">
 
 ## Una de las cosas que más curiosidad me genera es cómo conseguís organizaros para no tirar producto. ¿Cuál es el secreto?
 
@@ -85,10 +112,11 @@ Con el pez limón, por ejemplo, compramos la pieza entera, la limpiamos, sacamos
 
 No puedes tener una cantidad enorme de producto perecedero esperando a que alguien lo pida. Tienes que organizarte y aprovechar los recursos.
 
-<figure class="editorial-photo">
-  <img src="/images/jorge-algarate/jorge-algarate-05.jpg" alt="Detalle del trabajo en la cocina junto a una olla" loading="lazy" />
-  <figcaption>El trabajo de cocina también está en los gestos pequeños y en el cuidado del producto.</figcaption>
-</figure>
+</div>
+</div>
+
+<div class="chapter">
+<div class="conversation">
 
 ## Cuando dices que en El Descorche fabricas comida, ¿qué quieres decir exactamente?
 
@@ -104,10 +132,21 @@ En casa disfruto cocinando, pero no tengo que organizar una producción para ate
 
 Y hay una diferencia importante:
 
+</div>
+</div>
+
 <figure class="interview-highlight">
   <blockquote><p>«Aquí fabrico comida, pero en casa cocino.»</p></blockquote>
   <img src="/images/no-hay-color-mark.png" alt="" aria-hidden="true" loading="lazy" />
 </figure>
+
+<figure class="editorial-photo">
+  <img src="/images/jorge-algarate/jorge-algarate-05.jpg" alt="Detalle del trabajo en la cocina junto a una olla" loading="lazy" />
+  <figcaption>El trabajo de cocina también está en los gestos pequeños y en el cuidado del producto.</figcaption>
+</figure>
+
+<div class="chapter">
+<div class="conversation">
 
 ## Has cambiado bastante tu manera de entender el producto. Incluso dedicas parte de tus vacaciones a visitar productores. ¿Por qué?
 
@@ -121,9 +160,15 @@ Buscar producto lleva muchísimo tiempo. Pero es una parte importante del trabaj
 
 No me apetece comprar cualquier cosa de fuera cuando tenemos productos magníficos aquí al lado.
 
-<figure class="editorial-photo editorial-photo--portrait">
+</div>
+</div>
+
+<div class="chapter">
+<figure class="editorial-photo editorial-photo--portrait photo-right">
   <img src="/images/jorge-algarate/jorge-algarate-06.jpg" alt="Retrato de Jorge Algarate en la cocina" loading="lazy" />
 </figure>
+
+<div class="conversation">
 
 ## Hablemos de dinero. ¿Eres caro?
 
@@ -137,6 +182,12 @@ También tienes que tener en cuenta que un restaurante tiene empleados, instalac
 
 Yo cada día valoro más todo el trabajo que hay detrás de lo que hacemos. Y creo que es importante que el cliente conozca un poco nuestra filosofía y por qué trabajamos de esta manera.
 
+</div>
+</div>
+
+<div class="chapter">
+<div class="conversation">
+
 ## ¿Qué objetivos tienes con El Descorche? ¿Te gustaría conseguir una estrella Michelin?
 
 Mi objetivo es dejar El Descorche en lo más alto y que sea un referente.
@@ -147,14 +198,16 @@ Lo que quiero es mejorar dentro de nuestra propia filosofía: ofrecer mejor prod
 
 Si llega un reconocimiento como el de la Guía Repsol, estupendo. Pero no quiero que la búsqueda de una distinción nos obligue a cambiar lo que somos.
 
+</div>
+</div>
+
 <figure class="editorial-photo">
   <img src="/images/jorge-algarate/jorge-algarate-07.jpg" alt="Jorge Algarate conversa con el entrevistador dentro de El Descorche" loading="lazy" />
   <figcaption>Jorge Algarate y el entrevistador, durante la charla en el restaurante.</figcaption>
 </figure>
 
-<figure class="editorial-photo editorial-photo--wide">
-  <img src="/images/jorge-algarate/jorge-algarate-08.jpg" alt="Jorge Algarate en la sala de El Descorche" loading="lazy" />
-</figure>
+<div class="chapter">
+<div class="conversation">
 
 ## En la cocina conviven técnicas muy modernas con elaboraciones tradicionales. ¿Cómo definirías tu manera de cocinar?
 
@@ -170,6 +223,12 @@ Por ejemplo, una salsa de tomate para unos mejillones puede estar reduciéndose 
 
 Hay elaboraciones que necesitan tiempo. Y ese tiempo se nota.
 
+</div>
+</div>
+
+<div class="chapter">
+<div class="conversation">
+
 ## ¿Y qué papel tienen las técnicas de la cocina tecnoemocional en tu restaurante?
 
 Las utilizamos cuando tienen sentido.
@@ -184,6 +243,12 @@ De hecho, cada vez estoy recuperando más sabores tradicionales. Me gusta que un
 
 Eso también es emocionar a través de la cocina.
 
+</div>
+</div>
+
+<div class="chapter">
+<div class="conversation">
+
 ## ¿Hasta qué punto influye la memoria en lo que comemos?
 
 Muchísimo. Creo que la cocina está muy relacionada con los recuerdos de la infancia.
@@ -196,10 +261,16 @@ Esas cosas son las que me gustan.
 
 No hace falta que todo sea sofisticado ni que el cliente tenga que identificar cuatro ingredientes diferentes en cada bocado.
 
+</div>
+</div>
+
 <figure class="interview-highlight">
   <blockquote><p>«A veces un plato sencillo, bien hecho y con un sabor reconocible puede provocar mucho más.»</p></blockquote>
   <img src="/images/no-hay-color-mark.png" alt="" aria-hidden="true" loading="lazy" />
 </figure>
+
+<div class="chapter">
+<div class="conversation">
 
 ## Después de tantos años trabajando, volviste a estudiar. ¿Qué importancia le das ahora a la formación?
 
@@ -215,6 +286,16 @@ Una cocina funciona un poco como el ejército: hay rangos, responsabilidades y u
 
 No puedes enseñar a alguien a cocinar todo lo que necesita saber en cuatro años, pero sí puedes darle una buena base, recursos y una manera de trabajar.
 
+</div>
+</div>
+
+<figure class="editorial-photo editorial-photo--wide">
+  <img src="/images/jorge-algarate/jorge-algarate-08.jpg" alt="Jorge Algarate en la sala de El Descorche" loading="lazy" />
+</figure>
+
+<div class="chapter">
+<div class="conversation">
+
 ## Ahora estás estudiando para ser profesor. ¿Significa que estás pensando en dejar los fogones?
 
 No quiero dejar la cocina ahora, pero sí tengo claro que no quiero estar en ella toda la vida.
@@ -227,6 +308,12 @@ Estoy haciendo talleres con chavales y es algo que me gusta. Me motiva.
 
 Creo que necesito tener nuevos objetivos para seguir disfrutando de lo que hago. Si mañana me levanto y siento que no tengo ninguna motivación, soy capaz de bajar la verja y cerrar El Descorche. Así que prefiero buscar nuevos retos y seguir evolucionando.
 
+</div>
+</div>
+
+<div class="chapter">
+<div class="conversation">
+
 ## Si mañana tuvieras que cerrar El Descorche y empezar de cero, ¿volverías a montar un restaurante?
 
 Sí. Volvería a hacer otro Descorche.
@@ -236,6 +323,9 @@ Soy una persona creativa y necesito ponerme metas. No sé estar parado ni quedar
 También es verdad que conforme te haces mayor vas cambiando las prioridades. Ya no necesitas perseguir exactamente los mismos objetivos que cuando empiezas.
 
 Pero, si tuviera que volver a empezar, volvería a montar algo parecido. Porque, con todo lo bueno y lo malo, esta experiencia ha merecido la pena.
+
+</div>
+</div>
 
 <figure class="interview-highlight">
   <blockquote><p>«Me lo he pasado de puta madre aquí. Y mira que me he pegado palizas de trabajar y que hemos tenido follones, pero no me arrepiento de nada.»</p></blockquote>
